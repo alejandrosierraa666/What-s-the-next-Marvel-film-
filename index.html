@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Next Marvel Film!</title>
+</head>
+<body>
+    <main id="info" class="container">
+        <h1 id="title"></h1>
+        <img src="" alt="Poster próxima película de Marvel!" id="img" class="img">
+        <p id="days"></p>
+        <p id="date"></p>
+        <p id="overview"></p>
+
+        <a href="./pages/next.html" class="button">¿Quieres saber cual es la siguiente?</a>
+    </main>
+</body>
+</html>
+
+
+    <script>
+        const info = document.getElementById('info')
+        const overview = document.getElementById('overview')
+        const img = document.getElementById('img')
+        const date = document.getElementById('date')
+        const title = document.getElementById('title')
+
+        fetch('https://whenisthenextmcufilm.com/api')
+        .then(data => data.json())
+        .then(data => {
+            title.textContent = `La próxima película de Marvel es ${data.title}`
+            img.src = `${data.poster_url}`
+            days.textContent = `Quedan exactamente ${data.days_until} días!`
+            date.textContent = `La fecha de estreno es el ${data.release_date}`
+            overview.textContent = data.overview
+        })
+
+    </script>
